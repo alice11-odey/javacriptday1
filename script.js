@@ -1,17 +1,30 @@
-var myname = "Donald"
-var price = 1100;
-var tax = 5.4;
-var firstname = 'Gideon';
-var loggedIn = false;
-var age = 32;
+const buttons = document.querySelectorAll('button');
+const display = document.getElementById('result');
 
-if('myname'){
+let currentValue = "";
 
-}
+buttons.forEach(button=>{
+    button.addEventListener('click',()=>{
+        let value  = button.textContent;
 
-function areaOfReactangle(l=5,b=2){
-    var area =l*b;
-    return area;
-}
-
-console.log(areaOfReactangle());
+        if(value ==="CE"){
+            currentValue = "";
+            display.textContent = "0";
+        }else if(value === "="){
+           try{
+            let result = eval(currentValue);
+            display.textContent = result;
+           } catch{
+            display.textContent = "Error";
+            currentValue = "";
+           }
+        }else{
+            if(display.textContent === "0"){
+                currentValue = value;
+            }else{
+               currentValue += value;
+            }
+            display.textContent = currentValue;
+        }
+    })
+});
